@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaamflow | AI automation for small businesses</title>
+<meta name="description" content="Kaamflow automates replies, data entry and follow-ups for small businesses. Join the early access waitlist.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef1ff;--card:#fff;--ink:#171a3d;--muted:#51567e;--blue:#3347e6;--on:#fff;--gold:#ffb400}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1130;--card:#1a1d45;--ink:#eef0ff;--muted:#b3b7df;--blue:#8c9aff;--on:#0f1130}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+.wrap{max-width:1040px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.5rem}
+a{color:var(--blue)}
+.hero,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px}
+.hero{padding:56px 0;align-items:center}
+h1{font-size:clamp(2.4rem,6vw,4rem);margin-bottom:20px}
+h2{font-size:2rem;margin-bottom:24px}
+p{color:var(--muted)}
+section{padding:48px 0}
+.box{background:var(--card);border-radius:20px;padding:24px}
+.queue{list-style:none;padding:0}
+.queue li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #8884}
+.queue li:last-child{border:0}
+.queue li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;background:var(--gold);color:#171a3d;text-align:center;font-weight:600;animation:tick .4s both;animation-delay:calc(var(--i)*.6s)}
+@keyframes tick{from{opacity:0;transform:scale(.3)}}
+@media(prefers-reduced-motion:reduce){.queue li::before{animation:none}}
+form{display:grid;gap:14px;max-width:520px}
+label{font-weight:600;display:grid;gap:4px}
+input,select,button{font:inherit;padding:12px 14px;border-radius:10px;border:1px solid #8889;background:var(--card);color:var(--ink);width:100%}
+button{background:var(--blue);color:var(--on);border:0;font-weight:600;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+ol{padding-left:20px}ol li{margin-bottom:12px}
+footer{padding:32px 0;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="logo">Kaamflow</span><a href="#waitlist">Join the waitlist</a></header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Your busywork, done while you run the business.</h1>
+    <p>We set up AI automations that answer common questions, record orders and chase follow-ups, so your team can get back to customers.</p>
+    <p style="margin-top:20px"><a href="#waitlist">Get early access</a></p>
+  </div>
+  <div class="box">
+    <h3>An example morning</h3>
+    <ul class="queue">
+      <li style="--i:1">Customer asked about prices. Reply drafted.</li>
+      <li style="--i:2">New order added to your spreadsheet.</li>
+      <li style="--i:3">Invoice reminder ready to send.</li>
+      <li style="--i:4">Daily sales summary in your inbox.</li>
+    </ul>
+  </div>
+</div>
+
+<section>
+  <h2>What we can take off your plate</h2>
+  <div class="grid">
+    <div class="box"><h3>Customer replies</h3><p>An assistant for your website or chat that handles routine questions and passes the tricky ones to you.</p></div>
+    <div class="box"><h3>Data entry</h3><p>Orders, forms and receipts read and filed into the sheets you already use.</p></div>
+    <div class="box"><h3>Follow-ups</h3><p>Reminders for leads, appointments and unpaid invoices, sent on time.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <ol>
+    <li>You tell us which task eats your time.</li>
+    <li>We build a small automation for that one task and test it with you.</li>
+    <li>You approve it, we switch it on, and we fix what needs fixing.</li>
+  </ol>
+</section>
+
+<section id="waitlist">
+  <h2>Join the waitlist</h2>
+  <form id="form">
+    <label>Name <input name="name" autocomplete="name" required></label>
+    <label>Email <input name="email" type="email" autocomplete="email" required></label>
+    <label>What would you automate first?
+      <select name="task"><option>Customer replies</option><option>Data entry</option><option>Follow-ups</option><option>Something else</option></select>
+    </label>
+    <button>Join the waitlist</button>
+    <p id="status" role="status">We’ll only email you about early access.</p>
+  </form>
+</section>
+</main>
+<footer>© 2026 Kaamflow</footer>
+</div>
+
+<script>
+// Paste your Formspree form link here, e.g. "https://formspree.io/f/abcdwxyz"
+const ENDPOINT = "https://formspree.io/f/xpprpbbd";
+
+const form = document.getElementById("form");
+const status = document.getElementById("status");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!ENDPOINT) {
+    status.textContent = "The waitlist isn’t connected yet, so nothing was saved.";
+    return;
+  }
+  const button = form.querySelector("button");
+  button.disabled = true;
+  status.textContent = "Joining…";
+  try {
+    const res = await fetch(ENDPOINT, {method: "POST", body: new FormData(form), headers: {Accept: "application/json"}});
+    if (!res.ok) throw new Error();
+    form.reset();
+    status.textContent = "You’re on the waitlist. We’ll email you when early access opens.";
+  } catch {
+    status.textContent = "That didn’t go through. Check your connection and try again.";
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
